@@ -1,0 +1,23 @@
+name: Cache Demo
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: prime-cache-99aed99
+        id: my-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/demo
+          key: cache-99aed99
+
+      - name: Show cache result
+        run: echo "Cache hit - ${{ steps.my-cache.outputs.cache-hit }}"
